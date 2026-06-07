@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background floating hearts */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 75, 110, 0.4);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            bottom: -50px;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card Container */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #ffb3c6;
+            transition: all 0.4s ease;
+        }
+
+        h1 {
+            color: #ff4b6e;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .message {
+            color: #4a4a4a;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The Interactive Button */
+        .cute-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.4);
+            transition: transform 0.2s, background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            outline: none;
+        }
+
+        .cute-btn:hover {
+            background: #ff2a54;
+            transform: scale(1.05);
+        }
+
+        .cute-btn:active {
+            transform: scale(0.95);
+        }
+
+        .smiley {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        /* Final elegant reveal styling */
+        .final-grand {
+            font-size: 28px;
+            color: #d90429;
+            font-weight: bold;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            line-height: 1.6;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">Hey Beautiful ✨</h1>
+        <p class="message" id="text-display">I made a little something for you. Can you please press the cute button below? 😊</p>
+        <button class="cute-btn" id="action-btn" onclick="handleProgress()">
+            Press Me <span class="smiley" id="face-emoji">😊</span>
+        </button>
+    </div>
+
+    <script>
+        let clickCount = 0;
+
+        // Data for each step of the interaction
+        const steps = [
+            {
+                text: "Hehehe, thank you! But it wants you to press it just one more time... 👉👈",
+                emoji: "🤩",
+                scale: "scale(1.1)"
+            },
+            {
+                text: "Ouuu look at it getting warmer! Go on, hit it again! 🌸",
+                emoji: "🥰",
+                scale: "scale(1.2) rotate(5deg)"
+            },
+            {
+                text: "Wait, wait! Something is happening... It's about to burst! One final click! 💥",
+                emoji: "🤪",
+                scale: "scale(1.3) rotate(-5deg)"
+            }
+        ];
+
+        function handleProgress() {
+            clickCount++;
+            const textDisplay = document.getElementById('text-display');
+            const faceEmoji = document.getElementById('face-emoji');
+            const actionBtn = document.getElementById('action-btn');
+            const title = document.getElementById('title');
+
+            if (clickCount <= 3) {
+                // Get current configuration based on current click
+                const currentStep = steps[clickCount - 1];
+                
+                textDisplay.textContent = currentStep.text;
+                faceEmoji.textContent = currentStep.emoji;
+                faceEmoji.style.transform = currentStep.scale;
+                
+                // Add a small bounce to the container on click
+                actionBtn.style.transform = "scale(0.9)";
+                setTimeout(() => { actionBtn.style.transform = "scale(1)"; }, 100);
+
+            } else if (clickCount === 4) {
+                // The Grand Final Reveal
+                title.textContent = "💝 to miss nardi 💝";
+                textDisplay.innerHTML = '<span class="final-grand">የኔ ውብ አበባ, አፈቅርሻለሁ ❤️</span>';
+                
+                // Emoji "pukes" or transitions into massive love explosion
+                faceEmoji.textContent = "🤮💖"; 
+                actionBtn.style.background = "#d90429";
+                actionBtn.innerHTML = "Forever & Always 🫠";
+                actionBtn.disabled = true;
+                actionBtn.style.cursor = "default";
+                actionBtn.style.transform = "scale(1)";
+
+                // Trigger an extra burst of background hearts
+                for(let i = 0; i < 20; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+            }
+        }
+
+        // Function to create ambient floating background hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            // Clean up elements after animation ends
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Start creating background hearts naturally
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
